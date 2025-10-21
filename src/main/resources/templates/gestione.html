@@ -15,37 +15,59 @@
 
 
 
-<table class="table">
-    <thead>
-    <tr>
-        <th scope="col">ID</th>
-        <th scope="col">Nome</th>
-        <th scope="col">Cognome</th>
-        <th scope="col">Codice Fiscale</th>
-        <th scope="col">Actions</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="p: ${items}">
-        <td scope="row" th:text="${p.id}" > </td>
-        <td th:text="${p.nome}" > </td>
-        <td th:text="${p.cognome}" > </td>
-        <td th:text="${p.cf}" > </td>
+<div class="container-fluid">
 
 
-        <td>
-            <a class="btn btn-outline-primary" th:href="@{|/${p.id}/view|}"> View </a>
-            <a class="btn btn-outline-primary" th:href="@{|/${p.id}/view|}"> Elimina </a>
-        </td>
-
-    </tr>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
 
 
-    </tbody>
-</table>
+            <form th:action="@{/search}">
+                <input type="text" name="cf" class="form-control search-input" placeholder="Search...cf">
+                <button type="submit" class="btn btn-primary">Ricerca</button>
+            </form>
 
 
 
+        </div>
+    </div>
+
+
+
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nome</th>
+            <th scope="col">Cognome</th>
+            <th scope="col">Codice Fiscale</th>
+            <th scope="col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p: ${items}">
+            <td scope="row" th:text="${p.id}" > </td>
+            <td th:text="${p.nome}" > </td>
+            <td th:text="${p.cognome}" > </td>
+            <td th:text="${p.cf}" > </td>
+
+
+            <td>
+                <a class="btn btn-outline-primary" th:href="@{|/${p.id}/view|}"> View </a>
+                <a class="btn btn-outline-primary" th:href="@{|/${p.id}/modify|}"> Modify </a>
+                <a class="btn btn-danger" onclick="return confirm('Sei sicuro di Eliminare?')" th:href="@{|/${p.id}/delete|}"> Delete </a>
+
+            </td>
+
+        </tr>
+
+
+        </tbody>
+    </table>
+
+
+</div>
 
 
 

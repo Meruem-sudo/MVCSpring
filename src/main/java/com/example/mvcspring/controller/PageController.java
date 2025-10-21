@@ -1,5 +1,6 @@
 package com.example.mvcspring.controller;
 
+import com.example.mvcspring.exceptions.GlobalExceptionHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.mvcspring.entities.Persona;
 import com.example.mvcspring.services.PersonaService;
+
+import java.sql.SQLException;
 
 @Controller
 public class PageController {
@@ -33,7 +36,7 @@ public class PageController {
     @GetMapping("/home")
     public String home()
     {
-        return "home"; //richiama la view la pag. html
+        return "home";
     }
 
 
@@ -41,7 +44,7 @@ public class PageController {
     public String create(Model model)
     {
         model.addAttribute("form", new Persona());
-        return "forminsert";
+        return "form";
     }
 
 
@@ -72,27 +75,49 @@ public class PageController {
     @GetMapping("/{id}/view")
     public String selectById(Model model, @PathVariable Integer id)
     {
+        model.addAttribute("item", persService.selectById(id));
+        return "visualizza";
 
-        System.out.println("id"+id);
-        Persona p=persService.selectById(id);
+    }
 
-        System.out.println("ID-->"+p);
 
-        if(p!=null) {
+    @GetMapping("/{id}/delete")
+    public String deleteById(Model model, @PathVariable Integer id)
+    {
+        persService.deleteById(id);
+        model.addAttribute("msg", "Persona eliminata correttamente");
+        return "home";
 
-            model.addAttribute("item", p);
-            return "visualizza";
 
-        } else
-        {
-            model.addAttribute("msg", "Persona non trovata");
-            return "error";
-        }
 
     }
 
 
 
 
+    @GetMapping("/search")
+    public String search(@ModelAttribute("cf") String cf, Model model)
+    {
+
+        model.addAttribute("item", persService.selectByCf(cf));
+        return "visualizza";
+    }
+
+    @GetMapping("/{id}/modify")
+    public String modifyById(Model model, @PathVariable Integer id)
+    {
+        model.addAttribute("form", persService.selectById(id));
+        return "form";
+
+    }
+
+    @PostMapping("/{id}/submitModify")
+    public String modify(@PathVariable Integer id,@ModelAttribute("form") Persona p, Model model)
+    {
+        p.setId(id);
+        Persona pnew = persService.inserisciPersona(p);
+        model.addAttribute("msg", "Persona modificata correttamente");
+        return "home";
+    }
 
 }

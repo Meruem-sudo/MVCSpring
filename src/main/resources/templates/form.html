@@ -14,7 +14,7 @@
 <h1> Inserimento  </h1>
 
 
-<form method="post" th:action="@{/new}" th:object="${form}" >
+<form method="post" th:action="${form.id!=0} ? @{|/${form.id}/submitModify|}: @{/new}" th:object="${form}" >
     <div class="mb-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
         <input required type="text" th:field="*{nome}" class="form-control" id="exampleInputNome">

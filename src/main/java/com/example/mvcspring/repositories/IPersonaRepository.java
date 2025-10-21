@@ -9,6 +9,7 @@ import com.example.mvcspring.entities.Persona;
 public interface IPersonaRepository extends JpaRepository<Persona, Integer>{
 
 
+    Persona findByCf(String cf);
 
 
 }
