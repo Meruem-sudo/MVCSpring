@@ -15,40 +15,35 @@
     
         
     
-    <div class="container-fluid">
+    <div class="container">
     
  
-  <div class="row justify-content-center">
-    <div class="col-md-6">
+  <div class="row">
+    <div class="col-md-4">
       
         
         <form th:action="@{/search}">
         <input type="text" name="cf" class="form-control search-input" placeholder="Search...cf">
-        <button type="submit" class="btn btn-primary">Ricerca</button>
-        </form>
-        
-        
       
+     
     </div>
+    <div class="col-md-2"> 
+        <button type="submit" class="btn btn-primary">Ricerca per CF</button>
+        </form>
+     </div>
+     <div class="col-md-4">   
+        <form th:action="@{/searchstipendio}">
+        <input type="text" name="stipendio" class="form-control search-input" placeholder="Search...stipendio >=">
+            
+    </div>
+    <div class="col-md-2">  
+        <button type="submit" class="btn btn-primary">Ricerca per stipendio</button>
+        </form>
+       </div> 
   </div>
-        <br>
-
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-
-
-                <form th:action="@{/searchStipendio}">
-                    <input type="text" name="stipendio" class="form-control search-input" placeholder="Search...stipendio">
-                    <button type="submit" class="btn btn-primary">Ricerca</button>
-                </form>
-
-
-
-            </div>
-        </div>
-
+</div>
     
-    
+  <div class="container-fluid">  
     
     <table class="table">
   <thead>
@@ -57,29 +52,35 @@
       <th scope="col">Nome</th>
       <th scope="col">Cognome</th>
       <th scope="col">Codice Fiscale</th>
-        <th scope="col">Data di nascita</th>
-        <th scope="col">Data di assunzione</th>
-        <th scope="col">Stipendio</th>
-        <th scope="col">Ruolo</th>
+      <th scope="col">Data di Nascita</th>
+      <th scope="col">Stipendio</th>
+      <th scope="col">Data di Assunzione</th>
+      <th scope="col">Ruolo</th>
+      <th scope="col">Email</th>
+      <th scope="col">Username</th>
+      <th scope="col">Password</th>
       <th scope="col">Actions</th>
     </tr>
   </thead>
   <tbody>
     <tr th:each="p: ${items}">
       <td scope="row" th:text="${p.id}" > </td>
-        <td th:text="${p.nome}" > </td>
-        <td th:text="${p.cognome}" > </td>
-        <td th:text="${p.cf}" > </td>
-        <td th:text="${p.dataDiNascita}" > </td>
-        <td th:text="${p.dataDiAssunzione}" > </td>
-        <td th:text="${p.stipendio}" > </td>
-        <td th:text="${p.tipoRuolo}" > </td>
+      <td th:text="${p.nome}" > </td>
+      <td th:text="${p.cognome}" > </td>
+      <td th:text="${p.cf}" > </td>
+      <td th:text="${p.dataDiNascita}" > </td>
+      <td th:text="${p.stipendio}" > </td>
+      <td th:text="${p.dataDiAssunzione}" > </td>
+      <td th:text="${p.tipoRuolo}" > </td>
+      <td th:text="${p.user.email}" > </td>
+      <td th:text="${p.user.username}" > </td>
+      <td th:text="${p.user.password}" > </td>
     
     
       <td> 
-      <a class="btn btn-primary" th:href="@{|/${p.id}/view|}"> View </a>
-      <a class="btn btn-danger" onclick="return confirm('Sei sicuro di Eliminare?')" th:href="@{|/${p.id}/delete|}"> Delete </a>
-      <a class="btn btn btn-warning" onclick="return confirm('Sei sicuro di voler Modificare?')" th:href="@{|/${p.id}/edit|}"> Edit </a>
+      <a class="btn btn-outline-primary" th:href="@{|/${p.id}/view|}"> View </a>
+      <a class="btn btn-outline-primary" onclick="return confirm('Sei sicuro di Eliminare?')" th:href="@{|/${p.id}/delete|}"> Delete </a>
+      <a class="btn btn-outline-primary" onclick="return confirm('Sei sicuro di voler Modificare?')" th:href="@{|/${p.id}/edit|}"> Edit </a>
       
       </td>
     

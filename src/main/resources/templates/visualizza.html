@@ -25,14 +25,15 @@
     <table class="table">
   <thead>
     <tr>
-      <th scope="col">ID</th>
+    <th scope="col">ID</th>
       <th scope="col">Nome</th>
       <th scope="col">Cognome</th>
       <th scope="col">Codice Fiscale</th>
-        <th scope="col">Data di nascita</th>
-        <th scope="col">Data di assunzione</th>
-        <th scope="col">Stipendio</th>
-        <th scope="col">Ruolo</th>
+      <th scope="col">Data di Nascita</th>
+      <th scope="col">Stipendio</th>
+      <th scope="col">Data di Assunzione</th>
+      <th scope="col">Ruolo</th>
+      
     </tr>
   </thead>
   <tbody>
@@ -41,13 +42,11 @@
       <td th:text="${item.nome}" > </td>
       <td th:text="${item.cognome}" > </td>
       <td th:text="${item.cf}" > </td>
-        <td th:text="${item.dataDiNascita}" > </td>
-        <td th:text="${item.dataDiAssunzione}" > </td>
-        <td th:text="${item.stipendio}" > </td>
-        <td th:text="${item.tipoRuolo}" > </td>
-
+      <td th:text="${item.dataDiNascita}" > </td>
+      <td th:text="${item.stipendio}" > </td>
+      <td th:text="${item.dataDiAssunzione}" > </td>
+      <td th:text="${item.tipoRuolo}" > </td>
     
-      
     
     </tr>
     

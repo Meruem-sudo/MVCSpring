@@ -32,7 +32,17 @@ public class Persona {
 	@DateTimeFormat(iso=DateTimeFormat.ISO.DATE) //per il binding da form
 	private LocalDate dataDiNascita;
 
-	
+	public Persona()
+	{
+		
+	}
+
+	public Persona(String nome, String cognome, String cf, LocalDate dataDiNascita) {
+		this.nome = nome;
+		this.cognome = cognome;
+		this.cf = cf;
+		this.dataDiNascita = dataDiNascita;
+	}
 
 	public String getNome() {
 		return nome;
