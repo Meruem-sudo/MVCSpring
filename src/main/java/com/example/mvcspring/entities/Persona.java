@@ -6,6 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name="persone")
@@ -25,8 +28,17 @@ public class Persona {
     @Column(name="codice_fiscale", nullable=false, unique=true)
     private String cf;
 
+    @Column(name="data_di_nascita",nullable = false)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate dataDiNascita;
 
+    public LocalDate getDataDiNascita() {
+        return dataDiNascita;
+    }
 
+    public void setDataDiNascita(LocalDate dataDiNascita) {
+        this.dataDiNascita = dataDiNascita;
+    }
 
     public int getId() {
         return id;
