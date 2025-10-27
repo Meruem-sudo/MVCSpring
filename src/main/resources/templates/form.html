@@ -76,8 +76,11 @@
         <div class="mb-3">
             <select required th:field="*{tipoPermesso}" class="form-select form-select-lg mb-3" aria-label="Large select example">
                 <option value="" selected>Scegli il permesso</option>
-                <option value="ADMIN">ADMIN</option>
-                <option value="USER">USER</option>
+                <option th:each="perm : ${permessi}"
+                        th:value="${perm.tipo}"
+                        th:text = "${perm.tipo}">
+                </option>
+
             </select>
         </div>
   <button type="reset" class="btn btn-primary">Cancella</button>

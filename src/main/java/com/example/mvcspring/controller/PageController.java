@@ -1,6 +1,7 @@
 package com.example.mvcspring.controller;
 
 import java.net.BindException;
+import java.time.LocalDate;
 
 import com.example.mvcspring.entities.PermissionType;
 import org.springframework.stereotype.Controller;
@@ -50,7 +51,7 @@ public class PageController {
 	public String create(Model model)
 	{
 
-
+        model.addAttribute("permessi",dipService.findAllPerm());
 		model.addAttribute("form", new RequestDipendenteDto());
 		return "form";
 	}
@@ -58,9 +59,7 @@ public class PageController {
 	
 	@PostMapping("/new")
 	public String create(@Validated @ModelAttribute("form") RequestDipendenteDto dto,BindingResult result ,Model model)
-	{	
-		
-		System.out.println(dto);
+	{
 		
 		dipService.inserisciDto(dto);
 
@@ -109,7 +108,8 @@ public class PageController {
 	public String editById(Model model, @PathVariable Long id)
 	{
 		Dipendente d=dipService.selectById(id);
-		
+
+        model.addAttribute("permessi",dipService.findAllPerm());
 		model.addAttribute("form",Utility.parseDto(d)); //passo alla view form il dto
 		return "form";
 		
@@ -165,7 +165,13 @@ public class PageController {
         model.addAttribute("items", dipService.findByPermission(PermissionType.valueOf(permission)));
         return "gestione";
     }
-	
+    @GetMapping("/searcheta")
+    public String searchEta(@ModelAttribute("eta") int eta, Model model)
+    {
+        LocalDate now = LocalDate.now().minusYears(eta);
+        model.addAttribute("items", dipService.findByDataDiNascitaBefore(now));
+        return "gestione";
+    }
 	
 	
 }

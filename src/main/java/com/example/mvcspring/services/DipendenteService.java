@@ -1,5 +1,6 @@
 package com.example.mvcspring.services;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.example.mvcspring.entities.*;
@@ -117,7 +118,7 @@ public class DipendenteService {
 	{
 
 		List<Dipendente> list;
-		list=personaRepo.findByStipendioGreaterThanEqual(stipendio);
+		list=personaRepo.findByStipendio(stipendio);
 		if(!list.isEmpty())		
 			return list;	
 		else
@@ -162,5 +163,16 @@ public class DipendenteService {
 
         Permission p = permissionRepo.findByTipo(permesso);
         return p;
+    }
+    public List<Permission> findAllPerm()
+    {
+        return permissionRepo.findAll();
+    }
+
+    public List<Dipendente> findByDataDiNascitaBefore(LocalDate età)
+    {
+
+        return personaRepo.findByDataDiNascitaLessThanEqual(età);
+
     }
 }
