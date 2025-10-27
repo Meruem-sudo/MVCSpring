@@ -105,7 +105,7 @@ public class PersonaService {
 
     public List<Dipendente> findByStipendio(Double stipendio)
     {
-        return personaRepo.findByStipendioGreaterThanEqual(stipendio);
+        return personaRepo.findByStipendio(stipendio);
     }
 	
 	

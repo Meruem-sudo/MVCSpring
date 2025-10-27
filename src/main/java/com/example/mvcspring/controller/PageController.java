@@ -1,7 +1,9 @@
 package com.example.mvcspring.controller;
 
 import java.net.BindException;
+import java.time.LocalDate;
 
+import com.example.mvcspring.entities.PermissionType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,19 +13,22 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.example.mvcspring.dto.RequestDipendenteDto;
 import com.example.mvcspring.entities.Dipendente;
 import com.example.mvcspring.entities.Persona;
-import com.example.mvcspring.services.PersonaService;
+import com.example.mvcspring.entities.User;
+import com.example.mvcspring.services.DipendenteService;
+import com.example.mvcspring.utility.Utility;
 
 @Controller
 public class PageController {
 
 	
-	private final PersonaService persService;
+	private final DipendenteService dipService;
 	
-	public PageController(PersonaService persService)
+	public PageController(DipendenteService dipService)
 	{
-		this.persService=persService;
+		this.dipService=dipService;
 	}
 	
 	
@@ -45,34 +50,23 @@ public class PageController {
 	@GetMapping("/new")
 	public String create(Model model)
 	{
-		model.addAttribute("form", new Dipendente());
+
+        model.addAttribute("permessi",dipService.findAllPerm());
+		model.addAttribute("form", new RequestDipendenteDto());
 		return "form";
 	}
 	
 	
 	@PostMapping("/new")
-	public String create(@Validated @ModelAttribute("form") Dipendente d,BindingResult result ,Model model)
-	{	
-		Dipendente dip;
-		System.out.println(d);
-		if(result.hasErrors()) {
-			model.addAttribute("msg", "Inserimento non riuscito!");
-			return "error";}
-		else {
+	public String create(@Validated @ModelAttribute("form") RequestDipendenteDto dto,BindingResult result ,Model model)
+	{
 		
-		try {
-			dip = persService.inserisciDipendente(d);
-			model.addAttribute("msg", "Benvenuto: ");
-			model.addAttribute("pers", dip);
-			
-		} catch (BindException e) {
-			
-			e.getMessage();
-		}
-		
+		dipService.inserisciDto(dto);
+
+		model.addAttribute("msg", "Dipendente inserito correttamente");
 		return "home";
 		
-		}
+		
 		
 	}
 	
@@ -80,7 +74,12 @@ public class PageController {
 	@GetMapping("/gestione")
 	public String selectAll(Model model)
 	{
-		model.addAttribute("items", persService.selectAll());
+		for (Dipendente d : dipService.selectAll()) {
+			System.out.println(d);
+		}
+		
+		
+		model.addAttribute("items", dipService.selectAll());
 		return "gestione";
 	}
 	
@@ -89,7 +88,7 @@ public class PageController {
 	public String selectById(Model model, @PathVariable Long id)
 	{
 			
-			model.addAttribute("item", persService.selectById(id));
+			model.addAttribute("item", dipService.selectById(id));
 			return "visualizza";
 		
 	}
@@ -98,7 +97,7 @@ public class PageController {
 	@GetMapping("/{id}/delete")
 	public String deleteById(Model model, @PathVariable Long id)
 	{
-		persService.deleteById(id);
+		dipService.deleteById(id);
 			
 		model.addAttribute("msg", "Dipendente eliminato correttamente");
 		return "home";
@@ -108,20 +107,23 @@ public class PageController {
 	@GetMapping("/{id}/edit")
 	public String editById(Model model, @PathVariable Long id)
 	{
-		Dipendente p=persService.selectById(id);
-			
-		
-		model.addAttribute("form", p);
+		Dipendente d=dipService.selectById(id);
+
+        model.addAttribute("permessi",dipService.findAllPerm());
+		model.addAttribute("form",Utility.parseDto(d)); //passo alla view form il dto
 		return "form";
 		
 	}
 	
 	
-	@PostMapping("/{id}/edit")
-	public String editPersona(Model model,@ModelAttribute("form") Dipendente p )
+	@PostMapping("/{idUser}/{id}/edit")
+	public String editPersona(Model model,@ModelAttribute("form") RequestDipendenteDto dto)
 	{
 		
-		persService.editPersona(p);
+		System.out.println(dto);
+
+		
+		dipService.editPersona(dto);
 		model.addAttribute("msg", "Dipendente modificato correttamente");
 		return "home";
 		
@@ -133,15 +135,42 @@ public class PageController {
 	public String search(@ModelAttribute("cf") String cf, Model model)
 	{	
 			
-		model.addAttribute("item", persService.selectByCf(cf));
+		model.addAttribute("item", dipService.selectByCf(cf));
 		return "visualizza";
 	}
-    @GetMapping("/searchStipendio")
-    public String searchStipendio(@ModelAttribute("stipendio") Double stipendio, Model model)
+	
+	
+	
+	@GetMapping("/searchstipendio")
+	public String searchStipendio(@ModelAttribute("stipendio") Double stipendio, Model model)
+	{	
+			
+		model.addAttribute("items", dipService.selectByStipendio(stipendio));
+		return "gestione";
+	}
+	
+	
+	@GetMapping("/searchemail")
+	public String searchEmail(@ModelAttribute("email") String email, Model model)
+	{	
+			
+		model.addAttribute("items", dipService.selectByEmail(email));
+		return "gestione";
+	}
+
+    @GetMapping("/searchpermission")
+    public String searchPermission(@ModelAttribute("permission") String permission, Model model)
     {
 
-        model.addAttribute("item", persService.findByStipendio(stipendio));
-        return "visualizza_stipendio";
+        model.addAttribute("items", dipService.findByPermission(PermissionType.valueOf(permission)));
+        return "gestione";
+    }
+    @GetMapping("/searcheta")
+    public String searchEta(@ModelAttribute("eta") int eta, Model model)
+    {
+        LocalDate now = LocalDate.now().minusYears(eta);
+        model.addAttribute("items", dipService.findByDataDiNascitaBefore(now));
+        return "gestione";
     }
 	
 	

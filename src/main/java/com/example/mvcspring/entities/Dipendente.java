@@ -4,13 +4,20 @@ import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -33,6 +40,43 @@ public class Dipendente extends Persona{
 	@Enumerated(EnumType.STRING)
 	@Column(name="ruolo",nullable=false)
 	private Ruolo tipoRuolo;
+
+	
+	
+	@OneToOne(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST,CascadeType.MERGE,CascadeType.REMOVE})
+	@JoinColumn(name="user_id", nullable=false, foreignKey = 
+	@ForeignKey(name="fk_dipendente_user")) 
+	private User user; 
+	
+	
+
+
+	
+
+
+	public Dipendente()
+	{
+		
+	}
+
+	public Dipendente(String nome, String cognome, String cf, LocalDate dataDiNascita, double stipendio,
+			LocalDate dataDiAssunzione, Ruolo tipoRuolo, User user) {
+		super(nome, cognome, cf, dataDiNascita);
+		this.stipendio = stipendio;
+		this.dataDiAssunzione = dataDiAssunzione;
+		this.tipoRuolo = tipoRuolo;
+		this.user = user;
+	}
+
+
+	public User getUser() {
+		return user;
+	}
+
+
+	public void setUser(User user) {
+		this.user = user;
+	}
 
 
 	public Long getId() {
