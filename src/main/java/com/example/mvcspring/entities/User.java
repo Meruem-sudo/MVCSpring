@@ -1,11 +1,15 @@
 package com.example.mvcspring.entities;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -29,6 +33,25 @@ public class User {
 	@OneToOne(mappedBy ="user", fetch = FetchType.LAZY)
 	private Dipendente dipendente;
 	
+	
+	
+	@ManyToOne(fetch = FetchType.EAGER, optional = false)
+	@JoinColumn(name="permission_id", nullable=false, foreignKey = 
+	@ForeignKey(name="fk_user_permission")) 
+	private Permission permission; 
+	
+
+	
+	
+	public Permission getPermission() {
+		return permission;
+	}
+
+
+	public void setPermission(Permission permission) {
+		this.permission = permission;
+	}
+
 
 	public User()
 	{
@@ -36,12 +59,12 @@ public class User {
 	}
 	
 	
-	public User(String email, String username, String password) {
+	public User(String email, String username, String password,Permission permission) {
 		
 		this.email = email;
 		this.username = username;
 		this.password = password;
-		
+		this.permission = permission;
 	}
 
 	public Dipendente getDipendente() {
@@ -82,6 +105,13 @@ public class User {
 
 	public void setPassword(String password) {
 		this.password = password;
+	}
+
+
+	@Override
+	public String toString() {
+		return "User [id=" + id + ", email=" + email + ", username=" + username + ", password=" + password
+				+ ", dipendente=" + dipendente + "]";
 	}
 	
 	

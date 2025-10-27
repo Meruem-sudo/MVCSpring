@@ -14,7 +14,7 @@
     <h1> Inserimento  </h1>
     
     
-    <form method="post" th:action="${form.cf!=null} ? @{|/${form.id}/edit|}: @{/new}" th:object="${form}" >
+    <form method="post" th:action="${form.cf!=null} ? @{|/${form.idUser}/${form.id}/edit|}: @{/new}" th:object="${form}" >
   <div class="mb-3">
     <label for="exampleInputEmail1" class="form-label">Nome</label>
     <input required type="text" th:field="*{nome}" class="form-control" id="exampleInputNome">
@@ -51,6 +51,8 @@
     <input required type="email" th:field="*{email}" class="form-control" id="exampleInputCF">
   </div>
   
+  <!-- th:field="*{user.email}" nel caso in cui object è Dipendente  -->
+  
   
   <div class="mb-3">
     <label for="exampleInputPassword1" class="form-label">username</label>
@@ -59,11 +61,11 @@
   
   <div class="mb-3">
     <label for="exampleInputPassword1" class="form-label">password</label>
-    <input required type="password" th:field="*{password}" class="form-control" id="exampleInputCF">
+    <input required type="text" th:field="*{password}" class="form-control" id="exampleInputCF">
   </div>
 
   <div class="mb-3">
-  <select th:field="*{tipoRuolo}" class="form-select form-select-lg mb-3" aria-label="Large select example">
+  <select required th:field="*{tipoRuolo}" class="form-select form-select-lg mb-3" aria-label="Large select example">
   <option value="" selected>Scegli il ruolo</option>
   <option value="PROGRAMMATORE">PROGRAMMATORE</option>
   <option value="PROJECT_MANAGER">PROJECT MANAGER</option>
@@ -71,7 +73,13 @@
   <option value="TOP_MANAGER">TOP MANAGER</option>
 </select>
   </div>
-  
+        <div class="mb-3">
+            <select required th:field="*{tipoPermesso}" class="form-select form-select-lg mb-3" aria-label="Large select example">
+                <option value="" selected>Scegli il permesso</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="USER">USER</option>
+            </select>
+        </div>
   <button type="reset" class="btn btn-primary">Cancella</button>
   <button type="submit" class="btn btn-primary">Submit</button>
 </form>

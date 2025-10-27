@@ -1,18 +1,16 @@
 package com.example.mvcspring.services;
 
-import java.net.BindException;
 import java.util.List;
-import java.util.Optional;
 
+import com.example.mvcspring.entities.*;
+import com.example.mvcspring.repositories.IPermissionRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import com.example.mvcspring.dto.RequestDipendenteDto;
-import com.example.mvcspring.entities.Dipendente;
-import com.example.mvcspring.entities.Persona;
-import com.example.mvcspring.entities.User;
 import com.example.mvcspring.repositories.IDipendenteRepository;
+import com.example.mvcspring.repositories.IUserRepository;
+import com.example.mvcspring.utility.Utility;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -20,12 +18,15 @@ import jakarta.persistence.EntityNotFoundException;
 public class DipendenteService {
 
 	private final IDipendenteRepository personaRepo;
+	private final IUserRepository userRepo;
+    private final IPermissionRepository permissionRepo;
 
-
-	public DipendenteService(IDipendenteRepository personaRepo)
+	public DipendenteService(IDipendenteRepository personaRepo,IUserRepository userRepo,IPermissionRepository permissionRepo)
 	{
 
 		this.personaRepo=personaRepo;
+		this.userRepo=userRepo;
+        this.permissionRepo=permissionRepo;
 	}
 
 
@@ -33,8 +34,8 @@ public class DipendenteService {
 
 	public Dipendente inserisciDto(RequestDipendenteDto dto) 
 	{
-
-		User u=new User(dto.getEmail(), dto.getUsername(), dto.getPassword());
+        Permission p = findPermesso(dto.getTipoPermesso());
+		User u=new User(dto.getEmail(), dto.getUsername(), dto.getPassword(),p);
 		Dipendente d=new Dipendente(dto.getNome(), dto.getCognome(), dto.getCf(), dto.getDataDiNascita(), dto.getStipendio(), dto.getDataDiAssunzione(), dto.getTipoRuolo(),u);
 
 		
@@ -57,10 +58,10 @@ public class DipendenteService {
 
 	}
 
-	public Persona selectById(Long id)
+	public Dipendente selectById(Long id)
 	{
 
-		Persona p=personaRepo.findById(id)
+		Dipendente p=personaRepo.findById(id)
 				.orElseThrow(()-> new IllegalArgumentException("Persona non trovata") );
 
 		return p;
@@ -81,30 +82,35 @@ public class DipendenteService {
 	}
 
 
-	public Persona selectByCf(String cf)
+	public Dipendente selectByCf(String cf)
 	{
 
-		Dipendente p;
-		p=personaRepo.findByCf(cf);
-		if(p!=null)		
-			return p;	
+		Dipendente d;
+		d=personaRepo.findByCf(cf);
+		if(d!=null)		
+			return d;	
 		else
 			throw new EntityNotFoundException("Persona con il seguente cf "+cf+" non trovata");
 
 	}
 
 
-	public Persona editPersona(Dipendente p)
+	public Dipendente editPersona(RequestDipendenteDto dto)
 	{
-		Persona pers;
+		Permission p = findPermesso(dto.getTipoPermesso());
+        dto.setIdPermission(p.getId());
+		Dipendente dip=Utility.parseReverceDto(dto,p);
+		
+		
+		
 
 		try {
-			pers=personaRepo.save(p);
+			dip=personaRepo.save(dip);
 		} catch (DataIntegrityViolationException e) {
 			throw new IllegalArgumentException("Il CF già è presente!");
 		}
 
-		return pers;
+		return dip;
 	}
 
 	public List<Dipendente> selectByStipendio(Double stipendio)
@@ -120,4 +126,41 @@ public class DipendenteService {
 	}
 
 
+
+
+	public Dipendente selectByEmail(String email) 
+	{
+		Dipendente d;
+		User u=userRepo.findByEmail(email);
+        if(u!=null) {
+            d = u.getDipendente();
+            return d;
+        }
+		else
+			throw new EntityNotFoundException("Dipendente con la seguente email "+email+" non trovato");
+
+		
+	}
+
+    public List<Dipendente> findByPermission(PermissionType permesso)
+    {
+        List<Dipendente> list;
+        list = personaRepo.findByUser_Permission_Tipo(permesso);
+        if(!list.isEmpty()) {
+            return list;
+        }
+        else
+            throw new EntityNotFoundException("Dipendente con il seguente permesso "+permesso+" non trovato");
+
+
+    }
+
+
+
+    public Permission findPermesso(PermissionType permesso)
+    {
+
+        Permission p = permissionRepo.findByTipo(permesso);
+        return p;
+    }
 }

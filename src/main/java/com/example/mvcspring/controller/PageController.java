@@ -2,6 +2,7 @@ package com.example.mvcspring.controller;
 
 import java.net.BindException;
 
+import com.example.mvcspring.entities.PermissionType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -14,7 +15,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import com.example.mvcspring.dto.RequestDipendenteDto;
 import com.example.mvcspring.entities.Dipendente;
 import com.example.mvcspring.entities.Persona;
+import com.example.mvcspring.entities.User;
 import com.example.mvcspring.services.DipendenteService;
+import com.example.mvcspring.utility.Utility;
 
 @Controller
 public class PageController {
@@ -46,6 +49,8 @@ public class PageController {
 	@GetMapping("/new")
 	public String create(Model model)
 	{
+
+
 		model.addAttribute("form", new RequestDipendenteDto());
 		return "form";
 	}
@@ -58,7 +63,7 @@ public class PageController {
 		System.out.println(dto);
 		
 		dipService.inserisciDto(dto);
-		
+
 		model.addAttribute("msg", "Dipendente inserito correttamente");
 		return "home";
 		
@@ -95,7 +100,7 @@ public class PageController {
 	{
 		dipService.deleteById(id);
 			
-		model.addAttribute("msg", "Persona eliminata correttamente");
+		model.addAttribute("msg", "Dipendente eliminato correttamente");
 		return "home";
 		
 	}
@@ -103,21 +108,23 @@ public class PageController {
 	@GetMapping("/{id}/edit")
 	public String editById(Model model, @PathVariable Long id)
 	{
-		Persona p=dipService.selectById(id);
-			
+		Dipendente d=dipService.selectById(id);
 		
-		model.addAttribute("form", p);
+		model.addAttribute("form",Utility.parseDto(d)); //passo alla view form il dto
 		return "form";
 		
 	}
 	
 	
-	@PostMapping("/{id}/edit")
-	public String editPersona(Model model,@ModelAttribute("form") Dipendente p )
+	@PostMapping("/{idUser}/{id}/edit")
+	public String editPersona(Model model,@ModelAttribute("form") RequestDipendenteDto dto)
 	{
 		
-		dipService.editPersona(p);
-		model.addAttribute("msg", "Persona modificata correttamente");
+		System.out.println(dto);
+
+		
+		dipService.editPersona(dto);
+		model.addAttribute("msg", "Dipendente modificato correttamente");
 		return "home";
 		
 	}
@@ -142,6 +149,22 @@ public class PageController {
 		return "gestione";
 	}
 	
+	
+	@GetMapping("/searchemail")
+	public String searchEmail(@ModelAttribute("email") String email, Model model)
+	{	
+			
+		model.addAttribute("items", dipService.selectByEmail(email));
+		return "gestione";
+	}
+
+    @GetMapping("/searchpermission")
+    public String searchPermission(@ModelAttribute("permission") String permission, Model model)
+    {
+
+        model.addAttribute("items", dipService.findByPermission(PermissionType.valueOf(permission)));
+        return "gestione";
+    }
 	
 	
 	

@@ -15,31 +15,54 @@
     
         
     
-    <div class="container">
+    <div class="container-fluid">
     
  
   <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-3">
       
         
         <form th:action="@{/search}">
-        <input type="text" name="cf" class="form-control search-input" placeholder="Search...cf">
+        <input type="text" required name="cf" class="form-control search-input" placeholder="Search...cf">
       
      
     </div>
-    <div class="col-md-2"> 
-        <button type="submit" class="btn btn-primary">Ricerca per CF</button>
+    <div class="col-md-1"> 
+        <button type="submit" class="btn btn-primary">Search CF</button>
         </form>
      </div>
-     <div class="col-md-4">   
+     
+     <div class="col-md-3">   
         <form th:action="@{/searchstipendio}">
-        <input type="text" name="stipendio" class="form-control search-input" placeholder="Search...stipendio >=">
+        <input type="text" required name="stipendio" class="form-control search-input" placeholder="Search...stipendio >=">
             
     </div>
-    <div class="col-md-2">  
-        <button type="submit" class="btn btn-primary">Ricerca per stipendio</button>
+    <div class="col-md-1">  
+        <button type="submit" class="btn btn-primary">Search stipendio</button>
         </form>
-       </div> 
+    </div> 
+  
+  <div class="col-md-3">   
+        <form th:action="@{/searchemail}">
+        <input type="email" required name="email" class="form-control search-input" placeholder="Search...email">
+            
+    </div>
+    <div class="col-md-1">  
+        <button type="submit" class="btn btn-primary">Search email</button>
+        </form>
+       </div>
+
+      <div class="col-md-3">
+          <form th:action="@{/searchpermission}">
+              <input type="text" required name="permission" class="form-control search-input" placeholder="Search...permission">
+
+      </div>
+      <div class="col-md-1">
+          <button type="submit" class="btn btn-primary">Search permission</button>
+          </form>
+      </div>
+
+  </div>
   </div>
 </div>
     
@@ -59,6 +82,7 @@
       <th scope="col">Email</th>
       <th scope="col">Username</th>
       <th scope="col">Password</th>
+        <th scope="col">Permesso</th>
       <th scope="col">Actions</th>
     </tr>
   </thead>
@@ -75,6 +99,7 @@
       <td th:text="${p.user.email}" > </td>
       <td th:text="${p.user.username}" > </td>
       <td th:text="${p.user.password}" > </td>
+        <td th:text="${p.user.permission.tipo}" > </td>
     
     
       <td> 

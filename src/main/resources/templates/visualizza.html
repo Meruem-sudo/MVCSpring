@@ -33,6 +33,10 @@
       <th scope="col">Stipendio</th>
       <th scope="col">Data di Assunzione</th>
       <th scope="col">Ruolo</th>
+      <th scope="col">Email</th>
+      <th scope="col">Username</th>
+      <th scope="col">Password</th>
+        <th scope="col">Permesso</th>
       
     </tr>
   </thead>
@@ -46,6 +50,10 @@
       <td th:text="${item.stipendio}" > </td>
       <td th:text="${item.dataDiAssunzione}" > </td>
       <td th:text="${item.tipoRuolo}" > </td>
+      <td th:text="${item.user.email}" > </td>
+      <td th:text="${item.user.username}" > </td>
+      <td th:text="${item.user.password}" > </td>
+        <td th:text="${item.user.permission.tipo}" > </td>
     
     
     </tr>

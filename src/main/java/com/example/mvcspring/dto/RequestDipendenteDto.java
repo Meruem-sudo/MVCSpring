@@ -2,13 +2,34 @@ package com.example.mvcspring.dto;
 
 import java.time.LocalDate;
 
+import com.example.mvcspring.entities.PermissionType;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import com.example.mvcspring.entities.Ruolo;
 
 public class RequestDipendenteDto {
 	
+	private Long id;
+    private Long idUser;
+	private Long idPermission;
 	
+	
+	public Long getIdUser() {
+		return idUser;
+	}
+
+	public void setIdUser(Long idUser) {
+		this.idUser = idUser;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
 	private String nome;
 	
 	private String cognome;
@@ -31,6 +52,8 @@ public class RequestDipendenteDto {
 	private String username;
 	
 	private String password;
+
+    private PermissionType tipoPermesso;
 
 	public String getNome() {
 		return nome;
@@ -112,14 +135,39 @@ public class RequestDipendenteDto {
 		this.password = password;
 	}
 
-	@Override
-	public String toString() {
-		return "nome=" + nome + ", cognome=" + cognome + ", cf=" + cf + ", dataDiNascita="
-				+ dataDiNascita + ", stipendio=" + stipendio + ", dataDiAssunzione=" + dataDiAssunzione + ", tipoRuolo="
-				+ tipoRuolo + ", email=" + email + ", username=" + username + ", password=" + password + "]";
-	}
-	
-	
-	
+    public Long getIdPermission() {
+        return idPermission;
+    }
 
+    public void setIdPermission(Long idPermission) {
+        this.idPermission = idPermission;
+    }
+
+    public PermissionType getTipoPermesso() {
+        return tipoPermesso;
+    }
+
+    public void setTipoPermesso(PermissionType tipoPermesso) {
+        this.tipoPermesso = tipoPermesso;
+    }
+
+    @Override
+    public String toString() {
+        return "RequestDipendenteDto{" +
+                "id=" + id +
+                ", idUser=" + idUser +
+                ", idPermission=" + idPermission +
+                ", nome='" + nome + '\'' +
+                ", cognome='" + cognome + '\'' +
+                ", cf='" + cf + '\'' +
+                ", dataDiNascita=" + dataDiNascita +
+                ", stipendio=" + stipendio +
+                ", dataDiAssunzione=" + dataDiAssunzione +
+                ", tipoRuolo=" + tipoRuolo +
+                ", email='" + email + '\'' +
+                ", username='" + username + '\'' +
+                ", password='" + password + '\'' +
+                ", tipoPermesso=" + tipoPermesso +
+                '}';
+    }
 }
