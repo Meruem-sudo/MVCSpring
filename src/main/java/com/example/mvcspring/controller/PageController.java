@@ -79,7 +79,9 @@ public class PageController {
 		model.addAttribute("items", result.getContent());
 		return "gestione";
 	}
-	
+
+
+
 	
 	@GetMapping("/{id}/view")
 	public String selectById(Model model, @PathVariable Long id)

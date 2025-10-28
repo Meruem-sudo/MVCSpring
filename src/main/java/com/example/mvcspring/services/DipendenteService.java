@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.example.mvcspring.entities.*;
@@ -56,9 +57,16 @@ public class DipendenteService {
 	}	
 
 
-	public List<Dipendente> selectAll()
+	public List<RequestDipendenteDto> selectAll()
 	{
-		return personaRepo.findAll();
+
+        List<RequestDipendenteDto> dto = new ArrayList<>();
+		List<Dipendente> list = personaRepo.findAll();
+        for (Dipendente d : list )
+        {
+            dto.add(Utility.parseDto(d));
+        }
+        return dto;
 
 	}
 
