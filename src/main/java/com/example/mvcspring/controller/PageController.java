@@ -4,14 +4,12 @@ import java.net.BindException;
 import java.time.LocalDate;
 
 import com.example.mvcspring.entities.PermissionType;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.mvcspring.dto.RequestDipendenteDto;
 import com.example.mvcspring.entities.Dipendente;
@@ -72,14 +70,13 @@ public class PageController {
 	
 	
 	@GetMapping("/gestione")
-	public String selectAll(Model model)
+	public String selectAll(@RequestParam(defaultValue = "0") int page,@RequestParam(defaultValue = "2")int size,Model model)
 	{
-		for (Dipendente d : dipService.selectAll()) {
-			System.out.println(d);
-		}
-		
-		
-		model.addAttribute("items", dipService.selectAll());
+        Page<Dipendente> result = dipService.findAll(page,size);
+
+        model.addAttribute("totalPages",result.getTotalPages());
+		model.addAttribute("currentPage", page);
+		model.addAttribute("items", result.getContent());
 		return "gestione";
 	}
 	

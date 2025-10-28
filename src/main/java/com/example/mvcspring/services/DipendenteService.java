@@ -1,5 +1,8 @@
 package com.example.mvcspring.services;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -58,6 +61,16 @@ public class DipendenteService {
 		return personaRepo.findAll();
 
 	}
+
+    public Page<Dipendente> findAll(int page, int size)
+    {
+
+        Pageable firstPageWithTwoElements = PageRequest.of(page,size);
+
+        return personaRepo.findAll(firstPageWithTwoElements);
+
+
+    }
 
 	public Dipendente selectById(Long id)
 	{

@@ -125,8 +125,17 @@
     
   </tbody>
 </table>
-    
-    
+
+      <a class="btn btn-outline-primary"
+         th:if="${currentPage+1 < totalPages}"
+         th:href="@{|/gestione?page=${currentPage + 1}|}">
+          More
+      </a>
+      <a class="btn btn-outline-primary"
+         th:if="${currentPage > 0}"
+         th:href="@{|/gestione?page=${currentPage - 1}|}">
+          Previous
+      </a>
     </div>
     
     

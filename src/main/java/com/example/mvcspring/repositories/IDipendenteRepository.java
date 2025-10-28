@@ -1,5 +1,6 @@
 package com.example.mvcspring.repositories;
 
+import java.awt.print.Pageable;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface IDipendenteRepository extends JpaRepository<Dipendente, Long>{
 
-	
+
 	Dipendente findByCf(String cf);
 
     @Query("Select d from Dipendente d where d.stipendio >= ?1")
